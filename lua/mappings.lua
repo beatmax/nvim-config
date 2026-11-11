@@ -34,7 +34,8 @@ map("n", "<leader>k", function()
   vim.cmd "wa"
   vim.cmd "Trouble quickfix close"
   if vim.fn.exists(":CMakeBuild") == 2 then
-    vim.cmd "CMakeBuild"
+    -- vim.cmd "CMakeBuild"
+    require("local.cmake").build()
   else
     vim.cmd "make"
   end
