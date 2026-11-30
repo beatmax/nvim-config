@@ -216,7 +216,7 @@ return {
     "nvim-java/nvim-java",
     ft = { "java" },
     cond = function()
-      return os.getenv("NVIM_JAVA_ENABLED") ~= nil
+      return os.getenv "NVIM_JAVA_ENABLED" ~= nil
     end,
     config = function()
       require("java").setup {
@@ -231,8 +231,8 @@ return {
             configuration = {
               runtimes = {
                 {
-                  name = os.getenv("NVIM_JAVA_JDTLS_NAME"),
-                  path = os.getenv("NVIM_JAVA_JDTLS_PATH"),
+                  name = os.getenv "NVIM_JAVA_JDTLS_NAME",
+                  path = os.getenv "NVIM_JAVA_JDTLS_PATH",
                   default = true,
                 },
               },
