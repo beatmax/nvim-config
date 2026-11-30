@@ -13,6 +13,16 @@ map("n", "<leader>wr", "<cmd> windo set wrap! <CR>", { desc = "General Toggle wr
 -- map("i", "jk", "<ESC>")
 -- map({ "n", "i", "v" }, "<C-s>", "<cmd> w <cr>")
 
+map("n", "<leader>gA", function()
+  local file = vim.api.nvim_buf_get_name(0)
+  local result = vim.system({ "git", "add", "--", file }):wait()
+  if result.code == 0 then
+    require("gitsigns").attach()
+  else
+    vim.notify(result.stderr, vim.log.levels.ERROR)
+  end
+end, { desc = "Git Add" })
+
 -- Replace default mappings conflicting with xmonad
 -- note: "sp" changed to "bo sp" to take full width
 map({ "n", "t" }, "<A-o>", function()
@@ -33,7 +43,7 @@ map("n", "<leader>cp", "<cmd> CMakeSelectBuildPreset <CR>", { desc = "CMake Sele
 map("n", "<leader>k", function()
   vim.cmd "wa"
   vim.cmd "Trouble quickfix close"
-  if vim.fn.exists(":CMakeBuild") == 2 then
+  if vim.fn.exists ":CMakeBuild" == 2 then
     -- vim.cmd "CMakeBuild"
     require("local.cmake").build()
   else
